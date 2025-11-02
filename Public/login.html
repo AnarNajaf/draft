@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="az">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>iTarla — Daxil ol</title>
+    <link rel="stylesheet" href="login.css" />
+  </head>
+  <body>
+    <main class="login-page" aria-labelledby="login-heading">
+      <div class="login-card" role="region" aria-label="Login form">
+        <header class="login-header">
+          <img src="../Assets/logowhite.png" alt="iTarla" class="login-logo" />
+          <h1 id="login-heading">Daxil ol</h1>
+          <p class="login-sub">
+            Hesabınıza daxil olaraq xidmətlərimizdən istifadə edin
+          </p>
+        </header>
+
+        <form class="login-form" action="#" method="post" novalidate>
+          <label class="field">
+            <span class="label">E-poçt</span>
+            <input
+              type="email"
+              name="email"
+              required
+              autocomplete="email"
+              placeholder="nümunə@domain.az"
+            />
+          </label>
+
+          <label class="field">
+            <span class="label">Şifrə</span>
+            <div class="password-wrap">
+              <input
+                type="password"
+                name="password"
+                required
+                autocomplete="current-password"
+                placeholder="Şifrənizi daxil edin"
+                id="password"
+              />
+              <button
+                type="button"
+                class="pw-toggle"
+                aria-label="Show password"
+                id="pwToggle"
+              >
+                👁
+              </button>
+            </div>
+          </label>
+
+          <div class="row between">
+            <label class="checkbox">
+              <input type="checkbox" name="remember" />
+              <span>Yadda saxla</span>
+            </label>
+            <a class="forgot" href="#">Şifrəni unutmusunuz?</a>
+          </div>
+
+          <button class="btn primary" type="submit">Daxil ol</button>
+
+          <div class="divider"><span>və ya</span></div>
+
+          <div class="socials">
+            <button type="button" class="btn social">
+              Continue with Google
+            </button>
+            <button type="button" class="btn social alt">
+              Continue with Facebook
+            </button>
+          </div>
+
+          <p class="signup-cta">
+            Hesabınız yoxdur?
+            <a href="#">Qeydiyyat</a>
+          </p>
+        </form>
+
+        <footer class="login-footer">
+          <small>© <span id="year"></span> iTarla</small>
+        </footer>
+      </div>
+    </main>
+
+    <script>
+      // small helpers: password toggle + year
+      document.getElementById("year").textContent = new Date().getFullYear();
+      const pwToggle = document.getElementById("pwToggle");
+      const pw = document.getElementById("password");
+      pwToggle.addEventListener("click", () => {
+        const is = pw.type === "password";
+        pw.type = is ? "text" : "password";
+        pwToggle.textContent = is ? "🙈" : "👁";
+        pwToggle.setAttribute("aria-pressed", String(is));
+      });
+    </script>
+  </body>
+</html>
